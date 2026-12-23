@@ -115,6 +115,17 @@ summary{ cursor:pointer; font-weight:600; color:var(--primary); outline:none; }
 /* ===== Media / hr / misc ===== */
 img,video,iframe{ max-width:100%!important; height:auto!important; border-radius:20px; margin:12px 0; page-break-inside:avoid; box-shadow:0 1px 3px rgba(0,0,0,.2); }
 audio{ width:100%; margin:12px 0; }
+hr{ border:0!important; height:2px!important; background:var(--outline-v)!important; margin:28px 0!important; border-radius:2px; }
+.footnotes,section.footnotes{ font-size:.85em; color:var(--on-surface-v); border-top:1px solid var(--outline-v); margin-top:30px; padding-top:10px; }
+dt{ font-weight:700; margin-top:10px; }
+dd{ margin-left:18px; color:var(--on-surface-v); }
+</style>
+
+
+
+
+
+
 <div align="center">
 
 # 🤖 SR7 File Saver Bot
