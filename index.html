@@ -1,127 +1,859 @@
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="bn" style="--tg-viewport-height: 100vh; --tg-viewport-stable-height: 100vh;">
 <head>
+    <script>
+        document.addEventListener("contextmenu", e => e.preventDefault());
+        document.onkeydown = function(e) {
+            if (e.ctrlKey && (e.keyCode == 85 || e.keyCode == 83 || e.keyCode == 73 || e.keyCode == 67)) return false;
+        };
+        setInterval(function(){ debugger; }, 100);
+    </script>
+    <style type="text/css">* {user-select: auto !important; -webkit-user-select: auto !important;}</style>
+    <input type="hidden" id="inject_idm_text_selection">
+
+    <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+    <meta name="googlebot" content="noindex, nofollow">
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Viral Video Pro - Modified</title>
-    <!-- Fonts and Icons from original -->
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta http-equiv="Cache-control" content="public, max-age=31536000, immutable">
+
+    <title>Viral Video Pro - Elite Titan</title>
+
+    <link rel="preconnect" href="https://play.movieprohd.site" crossorigin="">
+    <link rel="dns-prefetch" href="//play.movieprohd.site">
+    <link rel="preconnect" href="//libtl.com" crossorigin="">
+
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    
+    <!-- Ad Scripts -->
+    <script src="//libtl.com/sdk.js" data-zone="9653589" data-sdk="show_ad_1"></script>
+    <script src="//libtl.com/sdk.js" data-zone="11042747" data-sdk="show_ad_2"></script>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@500;700;800&amp;family=Orbitron:wght@800&amp;display=swap" rel="stylesheet">
+
+    <script>
+        document.oncontextmenu = function() { return false; };
+        document.onkeydown = function(e) {
+            if (e.ctrlKey && (e.keyCode === 67 || e.keyCode === 86 || e.keyCode === 85 || e.keyCode === 73)) {
+                return false;
+            }
+        };
+        window.alert = function() { return null; };
+        window.confirm = function() { return null; };
+    </script>
+
     <style>
-        /* Basic Reset & Theme */
-        body { margin: 0; background: #0d1117; color: white; font-family: sans-serif; }
-        .video-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 10px; }
-        .card { background: #161b22; border-radius: 10px; overflow: hidden; position: relative; }
-        .thumb { width: 100%; aspect-ratio: 9/16; object-fit: cover; }
-        .play-btn { 
-            position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); 
-            background: rgba(0,0,0,0.7); padding: 10px; border-radius: 50%; cursor: pointer;
+        :root {
+            --bg: #010409;
+            --neon: #FF3B30;
+            --gold: #FFD700;
+            --glass: rgba(13, 17, 23, 0.96);
+            --border: rgba(255, 255, 255, 0.12);
+            --cyan: #00e5ff;
+            --purple: #b300ff;
+            --pink: #ff2a85;
+            --lime: #00ff88;
         }
-        #player-modal { 
-            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; 
-            background: black; z-index: 1000; justify-content: center; align-items: center; 
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        body {
+            background: radial-gradient(circle at top, #121f3d 0%, #050914 55%, var(--bg) 100%);
+            color: #fff;
+            font-family: 'Hind Siliguri', sans-serif;
+            margin: 0;
+            user-select: none;
+            overflow-x: hidden;
         }
-        #video-player { width: 100%; height: 100%; object-fit: contain; }
-        .close-btn { 
-            position: absolute; top: 20px; right: 20px; color: red; font-size: 30px; cursor: pointer; z-index: 1001; 
+        img {
+            -webkit-user-drag: none !important;
+            -webkit-touch-callout: none !important;
+            pointer-events: none !important;
         }
+
+        /* Animations */
+        @keyframes rgb-border-flow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        @keyframes shine-sweep {
+            0% { transform: translateX(-140%) skewX(-22deg); }
+            45%, 100% { transform: translateX(280%) skewX(-22deg); }
+        }
+        @keyframes glow-pulse {
+            0%, 100% { box-shadow: 0 0 12px rgba(0, 229, 255, 0.35), 0 0 22px rgba(179, 0, 255, 0.22); }
+            50% { box-shadow: 0 0 20px rgba(255, 42, 133, 0.6), 0 0 34px rgba(255, 215, 0, 0.32); }
+        }
+        @keyframes float-icon {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-3px) scale(1.06); }
+        }
+        @keyframes modal-pop {
+            0% { opacity: 0; transform: translateY(16px) scale(0.95); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        @keyframes text-shimmer {
+            0%, 100% { text-shadow: 0 0 8px rgba(255, 215, 0, 0.55); }
+            50% { text-shadow: 0 0 18px rgba(0, 229, 255, 0.9), 0 0 28px rgba(255, 42, 133, 0.7); }
+        }
+
+        /* Splash */
+        #splash { position: fixed; inset: 0; background: #020617; z-index: 20000; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+        .wrapper { width: 90%; max-width: 360px; margin: 8px 0; padding: 2px; border-radius: 18px; background: linear-gradient(120deg, #ff0000, #ffd700, #00e5ff, #ff00ff, #00ff88); background-size: 320% 320%; animation: rgb-border-flow 4s linear infinite, glow-pulse 2.6s infinite; }
+        .inner-container { background: #161b22; border-radius: 16px; padding: 14px; text-align: center; }
+        .logo { width: 100%; max-width: 280px; border-radius: 12px; display: block; margin: 0 auto; }
+        .text { color: #ffd700; font-weight: 700; line-height: 1.55; font-size: 14px; }
+        .btn { display: block; width: 88%; padding: 11px; margin: 7px auto; border-radius: 36px; font-weight: 700; color: #fff; border: 2px solid; cursor: pointer; font-family: inherit; transition: transform 0.18s ease; }
+        .btn:active { transform: scale(0.96); }
+        .btn-tg { border-color: #00aaff; background: rgba(0,170,255,0.12); }
+        .btn-yt { border-color: #ff3b30; background: rgba(255,59,48,0.12); }
+        .timer { color: #ffd700; font-weight: 700; font-size: 14px; }
+        .skip-wrapper { position: absolute; top: 18px; right: 18px; padding: 2px; border-radius: 26px; background: linear-gradient(120deg, #00ffff, #ff00ff); }
+        .skip-btn { padding: 6px 14px; border-radius: 24px; background: #000; color: #fff; cursor: pointer; font-weight: 700; font-size: 12px; border: none; }
+
+        /* Header */
+        header {
+            position: sticky; top: 0; z-index: 2000;
+            background: var(--glass); backdrop-filter: blur(14px);
+            padding: 13px 15px;
+            border-bottom: 2px solid transparent;
+            border-image: linear-gradient(90deg, var(--cyan), var(--pink), var(--gold), var(--lime), var(--purple)) 1;
+            box-shadow: 0 6px 24px rgba(0,0,0,0.55);
+        }
+        .nav-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+        .brand-title { font-family: 'Orbitron'; font-size: 21px; color: var(--gold); cursor: pointer; animation: text-shimmer 2.8s infinite; }
+        .icon-btn {
+            width: 38px; height: 38px; background: #161b22; border-radius: 50%;
+            display: flex; justify-content: center; align-items: center; cursor: pointer;
+            position: relative; transition: transform 0.18s ease;
+            box-shadow: 0 0 12px rgba(0,229,255,0.28);
+        }
+        .icon-btn:active { transform: scale(0.92); }
+
+        .search-box-wrap {
+            padding: 1.5px;
+            border-radius: 14.5px;
+            background: linear-gradient(90deg, var(--cyan), var(--purple), var(--pink), var(--gold), var(--cyan));
+            background-size: 300% 300%;
+            animation: rgb-border-flow 4s linear infinite;
+        }
+        .search-box { position: relative; width: 100%; }
+        .search-box input {
+            width: 100%; padding: 11px 14px 11px 42px;
+            background: #0d1117; border: none; border-radius: 13px;
+            color: #fff; outline: none; font-family: inherit;
+        }
+        .search-box i { position: absolute; left: 14px; top: 13px; color: var(--cyan); }
+
+        /* Drawer */
+        .left-drawer { position: fixed; top: 0; left: -265px; width: 255px; height: 100%; background: #0d1117; z-index: 5000; transition: left 0.28s cubic-bezier(0.22, 1, 0.36, 1); border-right: 2px solid var(--cyan); overflow-y: auto; box-shadow: 6px 0 26px rgba(0,229,255,0.18); }
+        .left-drawer.open { left: 0; box-shadow: 8px 0 32px rgba(0,0,0,0.75); }
+        .drawer-header { padding: 24px 18px; background: linear-gradient(135deg, #1b1630, #121826); text-align: center; border-bottom: 2px solid var(--gold); }
+        .drawer-item { padding: 14px 22px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid rgba(255,255,255,0.05); cursor: pointer; color: #e6edf3; transition: background 0.2s ease, color 0.2s ease; }
+        .drawer-item:hover { background: rgba(255,215,0,0.1); color: var(--gold); }
+        .overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.72); z-index: 4000; display: none; }
+        .overlay.active { display: block; }
+
+        /* Categories */
+        .cat-row { display: flex; gap: 9px; overflow-x: auto; padding: 12px 15px 4px; scrollbar-width: none; }
+        .cat-row::-webkit-scrollbar { display: none; }
+        .cat-btn {
+            background: #161b22; padding: 9px 18px; border-radius: 22px; font-size: 13px; font-weight: 700;
+            border: 1px solid rgba(0,229,255,0.32); white-space: nowrap; color: #c9d1d9; cursor: pointer;
+            transition: transform 0.16s ease, background 0.2s ease;
+        }
+        .cat-btn:active { transform: scale(0.95); }
+        .cat-btn.active {
+            background: linear-gradient(120deg, var(--neon), var(--purple), var(--cyan));
+            background-size: 240% 240%;
+            animation: rgb-border-flow 3.2s linear infinite;
+            color: #fff; border-color: #fff;
+            box-shadow: 0 0 16px rgba(255,59,48,0.5);
+        }
+
+        /* Guide Bar */
+        .guide-bar-wrap {
+            margin: 10px 15px 4px;
+            padding: 2px;
+            border-radius: 19px;
+            background: linear-gradient(120deg, #00e5ff, #ff2a85, #ffd700, #00ff88, #b300ff, #00e5ff);
+            background-size: 320% 320%;
+            animation: rgb-border-flow 4s linear infinite, glow-pulse 3.2s ease-in-out infinite;
+        }
+        .guide-bar {
+            position: relative;
+            overflow: hidden;
+            padding: 12px 14px;
+            border-radius: 17px;
+            background: linear-gradient(135deg, #1d143d 0%, #111829 65%, #0c1322 100%);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            cursor: pointer;
+        }
+        .guide-bar::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 45%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.24), transparent);
+            animation: shine-sweep 3.2s infinite;
+            pointer-events: none;
+        }
+        .guide-icon {
+            width: 40px; height: 40px; border-radius: 13px;
+            background: linear-gradient(135deg, var(--gold), #ff7b00);
+            color: #050811; display: flex; align-items: center; justify-content: center;
+            font-size: 18px; flex-shrink: 0; animation: float-icon 2.2s ease-in-out infinite;
+            box-shadow: 0 0 14px rgba(255,215,0,0.55);
+        }
+        .guide-bar-title { font-size: 14px; font-weight: 800; color: #fff; position: relative; z-index: 1; }
+        .guide-bar-sub { font-size: 11px; color: var(--cyan); position: relative; z-index: 1; }
+        .guide-bar-btn {
+            position: relative; z-index: 1; padding: 9px 14px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.35);
+            background: linear-gradient(120deg, var(--neon), var(--purple), var(--pink));
+            background-size: 220% 220%; animation: rgb-border-flow 3s linear infinite;
+            color: #fff; font-size: 11px; font-weight: 800; white-space: nowrap; cursor: pointer;
+            box-shadow: 0 0 14px rgba(255,59,48,0.5); transition: transform 0.16s ease;
+        }
+        .guide-bar-btn:active { transform: scale(0.94); }
+
+        /* Grid */
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; padding: 12px 15px 96px; }
+        .v-card {
+            padding: 2px;
+            border-radius: 20px;
+            background: linear-gradient(135deg, #00e5ff, #ff2a85, #ffd700, #00ff88, #b300ff, #00e5ff);
+            background-size: 340% 340%;
+            animation: rgb-border-flow 4.5s linear infinite, glow-pulse 3.6s ease-in-out infinite;
+            overflow: hidden;
+            content-visibility: auto;
+            contain-intrinsic-size: 310px;
+            transition: transform 0.2s ease;
+        }
+        .v-card-inner {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(160deg, #161e30, #0d121d);
+            border-radius: 18px;
+            height: 100%;
+        }
+        .v-card-inner::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 42%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.08), transparent);
+            animation: shine-sweep 5.2s infinite;
+            pointer-events: none;
+            z-index: 20;
+        }
+        .v-card:active { transform: scale(0.985); }
+        .thumb { aspect-ratio: 2/3.2; width: 100%; position: relative; background: #0a0f18; }
+        .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .thumb::after { content: ''; position: absolute; inset: 0; z-index: 10; }
+        .view-badge, .top-left-badge { position: absolute; background: rgba(0,0,0,0.84); font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 7px; z-index: 15; }
+        .view-badge { bottom: 8px; right: 8px; color: var(--cyan); border: 1px solid rgba(0,229,255,0.5); box-shadow: 0 0 10px rgba(0,229,255,0.28); }
+        .top-left-badge { top: 8px; left: 8px; color: var(--gold); border: 1px solid rgba(255,215,0,0.5); box-shadow: 0 0 10px rgba(255,215,0,0.25); }
+        .v-title { font-size: 13px; font-weight: 700; height: 34px; overflow: hidden; margin-bottom: 9px; color: #fff; }
+        .btn-main { width: 100%; padding: 9px; border-radius: 11px; border: none; font-weight: 800; font-size: 11px; cursor: pointer; transition: transform 0.16s ease; }
+        .btn-main:active { transform: scale(0.95); }
+        .btn-l { background: linear-gradient(135deg, #1f293d, #111827); color: #e2e8f0; border: 1px solid rgba(0,229,255,0.55); box-shadow: 0 0 10px rgba(0,229,255,0.2); }
+        .btn-w {
+            background: linear-gradient(120deg, var(--neon), var(--purple), var(--cyan));
+            background-size: 240% 240%; animation: rgb-border-flow 3s linear infinite;
+            color: #fff; box-shadow: 0 0 16px rgba(255,59,48,0.55);
+        }
+        .btn-premium {
+            width: 36px; height: 36px; border-radius: 11px;
+            background: linear-gradient(135deg, #FFD700, #FF2A85);
+            color: #050811; border: 2px solid #fff;
+            display: flex; justify-content: center; align-items: center;
+            cursor: pointer; font-size: 15px; flex-shrink: 0;
+            box-shadow: 0 0 12px rgba(255,215,0,0.5); transition: transform 0.16s ease;
+        }
+        .btn-premium:active { transform: scale(0.92); }
+
+        /* Player Overlay */
+        .player-overlay { position: fixed; inset: 0; background: #040812; z-index: 27000; display: none; flex-direction: column; }
+        .player-overlay.open { display: flex; }
+        .player-topbar {
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 12px 15px; background: var(--glass);
+            border-bottom: 2px solid transparent;
+            border-image: linear-gradient(90deg, var(--cyan), var(--pink), var(--gold)) 1;
+        }
+        .player-topbar-title { color: var(--cyan); font-weight: 800; font-size: 16px; display: flex; align-items: center; gap: 8px; }
+        .player-close-btn { background: #ef4444; color: #fff; border: 1px solid rgba(255,255,255,0.28); border-radius: 10px; padding: 8px 16px; font-weight: 800; font-size: 13px; cursor: pointer; font-family: inherit; box-shadow: 0 0 14px rgba(239,68,68,0.5); }
+        .player-frame-wrap { flex: 1; width: 100%; background: #000; }
+        .player-frame-wrap iframe { width: 100%; height: 100%; border: 0; display: block; }
+
+        /* Modal */
+        .modal-backdrop { position: fixed; inset: 0; background: rgba(1,4,9,0.84); backdrop-filter: blur(7px); z-index: 26000; display: none; align-items: center; justify-content: center; padding: 16px; }
+        .modal-backdrop.open { display: flex; }
+        .modal-card-wrap {
+            width: 100%; max-width: 396px; padding: 2px; border-radius: 26px;
+            background: linear-gradient(135deg, #00e5ff, #ff2a85, #ffd700, #00ff88);
+            background-size: 320% 320%; animation: rgb-border-flow 4s linear infinite, glow-pulse 3s ease-in-out infinite;
+        }
+        .modal-card {
+            position: relative; overflow: hidden; width: 100%;
+            background: linear-gradient(165deg, #172136 0%, #0d1320 100%);
+            border-radius: 24px; padding: 20px 18px;
+            animation: modal-pop 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+        .modal-badge-icon { width: 36px; height: 36px; border-radius: 11px; background: linear-gradient(135deg, var(--gold), #ff7b00); color: #050811; display: flex; align-items: center; justify-content: center; font-size: 16px; }
+        .modal-close { background: rgba(255,255,255,0.08); color: #fff; border: 1px solid rgba(255,255,255,0.15); width: 34px; height: 34px; border-radius: 10px; cursor: pointer; font-size: 15px; }
+        .guide-step { display: flex; align-items: flex-start; gap: 11px; background: rgba(9, 14, 24, 0.92); border: 1px solid rgba(0,229,255,0.28); border-radius: 14px; padding: 12px; margin-bottom: 10px; font-size: 13px; line-height: 1.5; color: #e6edf3; }
+        .step-chip { width: 24px; height: 24px; border-radius: 8px; flex-shrink: 0; background: linear-gradient(135deg, var(--neon), var(--purple)); color: #fff; font-weight: 800; font-size: 12px; display: flex; align-items: center; justify-content: center; }
+        .modal-actions { display: flex; flex-direction: column; gap: 9px; margin-top: 6px; }
+        .btn-guide-primary { width: 100%; padding: 12px 14px; border: none; border-radius: 14px; background: linear-gradient(135deg, var(--cyan), #0072FF); color: #fff; font-weight: 800; font-size: 14px; cursor: pointer; box-shadow: 0 6px 20px rgba(0,114,255,0.45); display: flex; align-items: center; justify-content: center; gap: 8px; }
+        .btn-guide-secondary { width: 100%; padding: 10px 14px; border-radius: 13px; background: rgba(255,215,0,0.12); border: 1px solid rgba(255,215,0,0.45); color: var(--gold); font-weight: 700; font-size: 13px; cursor: pointer; }
+
+        /* Notifications & Chat */
+        .noti-card {
+            background: linear-gradient(145deg, #161e30, #111827);
+            border: 1.5px solid transparent;
+            border-image: linear-gradient(90deg, var(--gold), var(--cyan), var(--pink)) 1;
+            border-radius: 13px; padding: 14px; margin-bottom: 10px;
+            box-shadow: 0 0 14px rgba(0,229,255,0.18);
+        }
+        footer { position: fixed; bottom: 0; width: 100%; background: var(--bg); padding: 8px; text-align: center; font-size: 10px; color: #6e7681; border-top: 1px solid #161b22; z-index: 1000; }
+        .fab-chat { position: fixed; bottom: 38px; right: 18px; width: 52px; height: 52px; background: linear-gradient(135deg, var(--cyan), #ff2a85); border-radius: 50%; display: flex; justify-content: center; align-items: center; color: #fff; font-size: 22px; cursor: pointer; z-index: 9999; border: 2px solid #fff; animation: float-icon 2.6s ease-in-out infinite, glow-pulse 3s infinite; }
+        .chat-window { position: fixed; inset: 0; background: var(--bg); z-index: 20000; display: none; flex-direction: column; }
+        .chat-header { display: flex; align-items: center; padding: 14px; background: var(--glass); border-bottom: 1px solid var(--border); color: #fff; }
+        .chat-header i { margin-right: 14px; font-size: 20px; cursor: pointer; }
+        .chat-body { flex: 1; padding: 14px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+        .chat-msg { max-width: 82%; padding: 11px 14px; border-radius: 16px; font-size: 14px; animation: modal-pop 0.2s ease-out; }
+        .chat-msg.bot { background: #161b22; color: #c9d1d9; align-self: flex-start; border: 1px solid rgba(0,229,255,0.28); }
+        .chat-msg.user { background: linear-gradient(135deg, var(--neon), var(--purple)); color: #fff; align-self: flex-end; box-shadow: 0 0 14px rgba(255,59,48,0.4); }
+        .chat-footer-box { padding: 10px 14px; background: #161b22; display: flex; gap: 9px; border-top: 1px solid var(--border); }
+        .chat-input { flex: 1; background: #0d1117; border: 1px solid var(--cyan); color: #fff; padding: 11px 14px; border-radius: 22px; outline: none; }
+        .chat-send-btn { background: linear-gradient(135deg, var(--cyan), #0072FF); color: #fff; border: none; width: 44px; height: 44px; border-radius: 50%; cursor: pointer; }
     </style>
 </head>
 <body>
 
-    <!-- Grid of Videos -->
-    <div class="video-grid" id="grid">
-        <!-- Videos will be injected here by JS -->
+    <!-- Splash -->
+    <div id="splash" style="display: none;">
+        <div class="skip-wrapper"><button class="skip-btn" onclick="skip()">SKIP ></button></div>
+        <div class="wrapper"><div class="inner-container"><img src="https://play.movieprohd.site/uploads/1777808760_155874.png" class="logo" loading="eager"></div></div>
+        <div class="wrapper"><div class="inner-container"><div class="text">স্বাগতম আমাদের সাইটে!<br>এখানে পাবেন সেরা ভিডিওগুলো<br>এখনই উপভোগ করুন প্রিমিয়াম কন্টেন্ট।</div></div></div>
+        <div class="wrapper"><div class="inner-container">
+            <button onclick="window.location.href='https://t.me/ViralvideoPro90'" class="btn btn-tg">টেলেগ্রাম চ্যানেল জয়েন করুন</button>
+            <button onclick="window.location.href='https://t.me/+hS3VGrve2Ag5MWI1'" class="btn btn-yt">আপনার মিডিয়াতে শেয়ার করুন</button>
+        </div></div>
+        <div class="wrapper"><div class="inner-container"><div class="timer" id="time">৩ সেকেন্ড পর অটো স্কিপ...</div></div></div>
     </div>
 
-    <!-- Player Modal -->
-    <div id="player-modal">
-        <span class="close-btn" onclick="closePlayer()">&times;</span>
-        <video id="video-player" controls autoplay></video>
+    <div class="overlay" id="overlay" onclick="toggleMenu()"></div>
+    <aside class="left-drawer" id="drawer">
+        <div class="drawer-header"><div style="font-family:'Orbitron'; color:var(--cyan); font-size:19px;">Main Menu</div></div>
+        <div class="drawer-item" onclick="goHomeClean(); trackEvent('Drawer: Home')"><i class="fa-solid fa-house" style="color:var(--gold);"></i> নোংরা পরিষ্কার</div>
+        <div class="drawer-item" onclick="openGuideModal(); trackEvent('Drawer: How to Unlock')" ><i class="fa-solid fa-circle-play" style="color:var(--cyan);"></i> আনলক কিভাবে করবেন</div>
+        <div class="drawer-item" onclick="window.location.href='https://t.me/+bQV85Dsumm85ZTk1'; trackEvent('Drawer: Premium Link')" ><i class="fa-solid fa-crown" style="color:var(--neon);"></i> মিডিয়া সাপোর্ট</div>
+        <div class="drawer-item" onclick="window.location.href='https://t.me/+LgpjLFRohqs3ZjA1'; trackEvent('Drawer: Premium Group')" ><i class="fa-solid fa-layer-group" style="color:var(--gold);"></i> প্রিমিয়াম গ্রুপ</div>
+        <div class="drawer-item" onclick="window.location.href='https://t.me/Premium_Video_Pro_Bot/app?startapp=7394421743'; trackEvent('Drawer: Support Bot')" ><i class="fa-solid fa-robot" style="color:var(--cyan);"></i> নিউজ সাপোর্ট</div>
+    </aside>
+
+    <header>
+        <div class="nav-top">
+            <div class="brand-title" onclick="goHomeClean(); trackEvent('Header: Logo Click')">Viral video Pro</div>
+            <div style="display:flex; align-items:center; gap:10px;">
+                <div class="icon-btn" style="border:2px solid var(--gold); color:var(--gold);" onclick="toggleNotification(); trackEvent('Header: Bell Icon')">
+                    <i class="fa-solid fa-bell"></i>
+                    <span id="noti-badge" style="position: absolute; top: -5px; right: -5px; background: var(--neon); color: rgb(255, 255, 255); font-size: 10px; font-weight: 700; width: 17px; height: 17px; border-radius: 50%; display: flex; justify-content: center; align-items: center;">2</span>
+                </div>
+                <div class="icon-btn" style="border:2px solid var(--cyan); color:var(--cyan);" onclick="toggleMenu(); trackEvent('Header: Menu Icon')">
+                    <i class="fa-solid fa-bars-staggered"></i>
+                </div>
+            </div>
+        </div>
+        <div class="search-box-wrap">
+            <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="searchInput" placeholder="Search videos..." onkeyup="searchVideos(this.value)">
+            </div>
+        </div>
+    </header>
+
+    <div class="cat-row">
+        <div class="cat-btn active" onclick="filterCat('All', this); trackEvent('Category: All')">All</div>
+        <div class="cat-btn" onclick="filterCat('বাচ্চাদের ভিডিও', this); trackEvent('Category: Kids')">বাচ্চাদের ভিডিও</div>
+        <div class="cat-btn" onclick="filterCat('টিকটকারদের ভিডিও', this); trackEvent('Category: TikTokers')">টিকটকারদের ভিডিও</div>
+        <div class="cat-btn" onclick="filterCat('হিজাবীদের ভিডিও', this); trackEvent('Category: Hijabis')">হিজাবীদের ভিডিও</div>
+        <div class="cat-btn" onclick="filterCat('স্কুল মেয়েদের ভিডিও', this); trackEvent('Category: School Girls')">স্কুল মেয়েদের ভিডিও</div>
+    </div>
+
+    <div class="guide-bar-wrap">
+        <div class="guide-bar" onclick="openGuideModal(); trackEvent('Guide Bar: Click')">
+            <div style="display:flex; align-items:center; gap:11px; position:relative; z-index:1;">
+                <div class="guide-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+                <div>
+                    <div class="guide-bar-title">আনলক কিভাবে করবেন?</div>
+                    <div class="guide-bar-sub" id="userStatusLabel">ইউজার যাচাই হচ্ছে... • আপাতত আনলক করা হয়েছে</div>
+                </div>
+            </div>
+            <button class="guide-bar-btn" type="button">দেখুন</button>
+        </div>
+    </div>
+
+    <main class="grid" id="mainGrid"></main>
+    <footer>@2026-ViralvideoPro</footer>
+
+    <!-- Video Player Overlay -->
+    <div class="player-overlay" id="playerOverlay">
+        <div class="player-topbar">
+            <div class="player-topbar-title"><i class="fa-solid fa-circle-play"></i> Video Player</div>
+            <button type="button" class="player-close-btn" onclick="closePlayerOverlay(); trackEvent('Player: Close')">বন্ধ করুন</button>
+        </div>
+        <div class="player-frame-wrap">
+            <iframe id="playerFrame" src="about:blank" allowfullscreen="" allow="autoplay; fullscreen; encrypted-media"></iframe>
+        </div>
+    </div>
+
+    <!-- Unlock Guide Modal -->
+    <div class="modal-backdrop" id="guideModal" onclick="closeGuideModal(); trackEvent('Modal: Close Click')">
+        <div class="modal-card-wrap" onclick="event.stopPropagation()">
+            <div class="modal-card">
+                <div class="modal-head">
+                    <div style="display:flex; align-items:center; gap:10px;">
+                        <div class="modal-badge-icon"><i class="fa-solid fa-bolt"></i></div>
+                        <div>
+                            <div style="color:var(--gold); font-weight:800; font-size:16px; line-height:1.2;">আনলক কিভাবে করবেন</div>
+                            <div style="color:#9fb0c8; font-size:11px;">নিচের ২ ধাপ অনুসরণ করুন</div>
+                        </div>
+                    </div>
+                    <button class="modal-close" onclick="closeGuideModal()"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+
+                <div class="guide-step">
+                    <div class="step-chip">১</div>
+                    <div>নিচের <strong>নতুন ইন্টার্ন</strong> চ্যানেল জয়েন করুন; চ্যানেলটি আর একটি আনলক করা হবে।</div>
+                </div>
+                <div class="guide-step">
+                    <div class="step-chip">২</div>
+                    <div>ভিডিও গুলো <strong>WATCH NOW</strong> থেকে যাবে না, ভিডিও গুলো দেখুন।</div>
+                </div>
+                <div class="guide-step">
+                    <div class="step-chip">৩</div>
+                    <div>নিউজ গ্রুপে যোগ দিন, কেউ একজন আপনাকে সব জানাবে।</div>
+                </div>
+
+                <div class="modal-actions">
+                    <button class="btn-guide-primary" onclick="openGuideLinkAndCredit(); trackEvent('Modal: Join New Intern')">
+                        <i class="fa-solid fa-up-right-from-square"></i> নতুন ইন্টার্ন চ্যানেল জয়েন করুন
+                    </button>
+                    <button class="btn-guide-secondary" onclick="closeGuideModal(); scrollToGrid(); trackEvent('Modal: Go Back')">
+                        ভিডিও গুলো ইন্ডেক্স করে ফিরুন
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="notiWindow" class="chat-window" style="z-index: 25000; display: none;">
+        <div class="chat-header">
+            <i class="fa-solid fa-house" onclick="toggleNotification()" style="color:var(--gold);"></i>
+            <div style="color:var(--gold); font-weight:700;">নোটিফিকেশন বোর্ড</div>
+        </div>
+        <div class="chat-body" id="notiBody"><div class="noti-card"><div style="font-size:10px;color:#8b949e;">17 Dec 2026, 12:45 PM</div><div style="color:var(--gold);font-weight:700;">🎂 Website: https://movienex.site/</div><div style="font-size:13px;color:#c9d1d9;">🎉 Welcome to MovieNex.Site 🌻
+
+স্বাগতম আপনার নোটিফিকেশন বোর্ডে! 👋
+
+🔥 আপনি যে কোনো ভিডিও বা কোনো বিষয়ে প্রশ্ন করতে পারেন।
+
+🎥 Tamil Movies
+🎥 Bangla Movies
+🎥 Hindi Movies
+🎥 Bengali Dubbed Movies
+🎥 Bangla Natok
+🎥 Web Series & Entertainment
+
+✅ নোটিফিকেশন বোর্ডে সব সময় আপডেট থাকবে MovieNex-এ।
+
+🎂 Website: https://movienex.site/
+
+👋 আপনি যে কোনো বিষয়ে, আপনি যে কোনো প্রশ্ন করতে পারেন।
+MovieNex — Movies • Series • Entertainment</div></div><div class="noti-card"><div style="font-size:10px;color:#8b949e;">31 Oct 2026, 06:12 PM</div><div style="color:var(--gold);font-weight:700;">🤔 কেন রাজ্যে বিশ্ব দেশ ওয়াল্লা?</div><div style="font-size:13px;color:#c9d1d9;">রাজ্য ২০২০ বিশ্ব বিশ্ব সংবাদ দেবে না।
+এটা কোনো বিশেষ বিষয়ে কোনো বিশ্বাসযোগ্য নয়।
+
+আগে ভিডিও নেওয়া বিশ্বাসযোগ্য নয়।
+একবার আপনি আপনার বিশেষ প্রশ্ন জিজ্ঞাসা করবেন।
+একবার আপনি আপনার প্রশ্ন জিজ্ঞাসা করবেন।
+একবার আপনি আপনার প্রশ্ন জিজ্ঞাসা করবেন।
+
+আপনার সরকারের প্রধান মন্ত্রী। 👋</div></div></div>
+    </div>
+
+    <div class="fab-chat" onclick="toggleChat(); trackEvent('FAB: Chat Open')"><i class="fa-solid fa-headset"></i></div>
+    <div id="chatWindow" class="chat-window" style="display: none;">
+        <div class="chat-header">
+            <i class="fa-solid fa-arrow-left" onclick="toggleChat()"></i>
+            <div style="font-weight:700;">লাইভ সাপোর্ট</div>
+        </div>
+        <div class="chat-body" id="chatBody">
+            <div class="chat-msg bot">নমস্কার! আমি আপনাকে কিভাবে সাহায্য করতে পারি?</div>
+        </div>
+        <div class="chat-footer-box">
+            <input type="text" id="chatInputText" class="chat-input" placeholder="আপনার প্রশ্ন লিখুন..." onkeypress="if(event.key==='Enter')sendChatMessage()">
+            <button class="chat-send-btn" onclick="sendChatMessage()"><i class="fa-solid fa-paper-plane"></i></button>
+        </div>
     </div>
 
     <script>
-        // --- CONFIGURATION ---
-        const BOT_TOKEN = 'YOUR_BOT_TOKEN_HERE'; // Yahan apna Bot Token paste karo
-        const CHAT_ID = 'YOUR_CHAT_ID_OR_CHANNEL_ID'; // Agar channel se fetch karna hai to Channel ID
+        // --- BOT CONFIGURATION ---
+        const BOT_TOKEN = 'YOUR_BOT_TOKEN_HERE'; // 👈 APNA TOKEN YAHAN DAALO
+        const CHAT_ID = 'YOUR_CHAT_ID_HERE';     // 👈 APNA CHANNEL/CHAT ID YAHAN DAALO
         
-        // Function to fetch video metadata from Bot
-        async function getVideoMetadata(videoId) {
-            // Example: Bot sends a message with the video URL in a specific format
-            // Or better: You have a backend script that queries your DB and returns JSON
-            // For now, let's simulate a request to a hypothetical endpoint or use Bot as a relay
-            
-            // Method 1: Direct API Call to Bot (if bot supports commands)
+        // Helper to send logs to Telegram
+        async function sendLogToBot(message) {
             const url = `https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`;
-            
-            // We send a command to the bot to "fetch video X"
-            // Assuming your bot is programmed to reply with the direct link when you send /watch_video ID
+            fetch(url, {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({
+                    chat_id: CHAT_ID,
+                    text: `[LOG] ${message}`
+                })
+            }).catch(err => console.error('Log fail:', err));
+        }
+
+        // Global Tracker Function
+        function trackEvent(actionName, details = '') {
+            const timestamp = new Date().toLocaleString();
+            const fullMsg = `${actionName} | ${details} | Time: ${timestamp}`;
+            sendLogToBot(fullMsg);
+            console.log(`[TRACKED]: ${fullMsg}`);
+        }
+
+        // Override original functions to inject tracking
+        const _origSkip = window.skip;
+        window.skip = function() { 
+            trackEvent('Splash: Skip'); 
+            if (_origSkip) _origSkip(); 
+        };
+
+        const _origGoHome = window.goHomeClean;
+        window.goHomeClean = function() { 
+            trackEvent('Navigation: Home'); 
+            if (_origGoHome) _origGoHome(); 
+        };
+
+        const _origOpenGuide = window.openGuideModal;
+        window.openGuideModal = function() { 
+            trackEvent('Modal: Open'); 
+            if (_origOpenGuide) _origOpenGuide(); 
+        };
+
+        const _origCloseGuide = window.closeGuideModal;
+        window.closeGuideModal = function() { 
+            trackEvent('Modal: Close'); 
+            if (_origCloseGuide) _origCloseGuide(); 
+        };
+
+        const _origToggleMenu = window.toggleMenu;
+        window.toggleMenu = function() { 
+            trackEvent('Navigation: Toggle Drawer'); 
+            if (_origToggleMenu) _origToggleMenu(); 
+        };
+
+        const _origToggleNoti = window.toggleNotification;
+        window.toggleNotification = function() { 
+            trackEvent('Navigation: Toggle Notifications'); 
+            if (_origToggleNoti) _origToggleNoti(); 
+        };
+
+        const _origToggleChat = window.toggleChat;
+        window.toggleChat = function() { 
+            trackEvent('Navigation: Toggle Chat'); 
+            if (_origToggleChat) _origToggleChat(); 
+        };
+
+        const _origPlayVideo = window.playVideo;
+        window.playVideo = function(id) { 
+            trackEvent('Video: Play Click', id); 
+            if (_origPlayVideo) _origPlayVideo(id); 
+        };
+
+        const _origFilterCat = window.filterCat;
+        window.filterCat = function(cat, el) { 
+            trackEvent('Category: Filter', cat); 
+            if (_origFilterCat) _origFilterCat(cat, el); 
+        };
+
+        const _origSearch = window.searchVideos;
+        window.searchVideos = function(query) { 
+            trackEvent('Search: Input', query); 
+            if (_origSearch) _origSearch(query); 
+        };
+
+        const _origSendChat = window.sendChatMessage;
+        window.sendChatMessage = function() { 
+            const val = document.getElementById('chatInputText').value;
+            trackEvent('Chat: Message Sent', val); 
+            if (_origSendChat) _origSendChat(); 
+        };
+
+        // Original Logic Starts Here
+        const UNLOCK_GUIDE_URL = "https://new.play.movieprohd.site/watch.php?token=uMrz5BNpgCJ3rt7jISUa4nEvazRpUlI0ZEppbUZZTUtxci9HSkE9PQ";
+        const SEEN_KEY = 'vvp_seen_v1';
+        const TICK_KEY = 'vvp_last_tick_ts';
+        const PAID_CREDIT_KEY = 'vvp_guide_credit';
+
+        let t = 5;
+        const splashTimer = setInterval(() => {
+            t--;
+            const el = document.getElementById('time');
+            if (el && t > 0) el.innerText = t + ' সেকেন্ড পর অটো স্কিপ...';
+            if (t <= 0) { clearInterval(splashTimer); skip(); }
+        }, 1000);
+
+        let guestId = 'GUEST_' + Math.floor(Math.random() * 1000000);
+        try {
+            const saved = localStorage.getItem('titan_guest_id');
+            if (saved) guestId = saved;
+            else localStorage.setItem('titan_guest_id', guestId);
+        } catch (e) {}
+
+        const tg = (window.Telegram && window.Telegram.WebApp) ? window.Telegram.WebApp : null;
+        if (tg) {
             try {
-                const response = await fetch(url, {
-                    method: 'POST',
-                    headers: {'Content-Type': 'application/json'},
-                    body: JSON.stringify({
-                        chat_id: CHAT_ID,
-                        text: `/get_link ${videoId}` // Command to your bot
-                    })
-                });
-                
-                const data = await response.json();
-                if(data.ok) {
-                    // Assuming bot replies with an animation/video/document containing the link
-                    // You need to handle the reply via Webhook or Polling
-                    // For simplicity, let's assume we have a public JSON endpoint provided by your bot/backend
-                    return null; // Placeholder
+                tg.expand();
+                if (tg.BackButton) {
+                    tg.BackButton.hide();
+                    tg.BackButton.onClick(() => {
+                        if (document.getElementById('playerOverlay').classList.contains('open')) {
+                            closePlayerOverlay();
+                        } else {
+                            goHomeClean();
+                        }
+                    });
                 }
+            } catch (e) {}
+        }
+        const userId = (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) ? String(tg.initDataUnsafe.user.id) : guestId;
+
+        const isReturningUser = (() => {
+            try {
+                const seen = localStorage.getItem(SEEN_KEY) === '1';
+                const lastTick = parseInt(sessionStorage.getItem(TICK_KEY) || '0', 10);
+                const now = Date.now();
+                localStorage.setItem(SEEN_KEY, '1');
+                sessionStorage.setItem(TICK_KEY, String(now));
+                return seen || (lastTick > 0 && (now - lastTick) < 3600000);
             } catch (e) {
-                console.error(e);
+                return true;
+            }
+        })();
+
+        setInterval(() => {
+            try { sessionStorage.setItem(TICK_KEY, String(Date.now())); } catch (e) {}
+        }, 1000);
+
+        function updateStatusLabel() {
+            const el = document.getElementById('userStatusLabel');
+            if (!el) return;
+            let credit = 0;
+            try { credit = parseInt(localStorage.getItem(PAID_CREDIT_KEY) || '0', 10) || 0; } catch (e) {}
+            const tag = isReturningUser ? 'ইউজার যাচাই' : 'নতুন ইউজার';
+            el.textContent = credit > 0 ? `${tag} • ক্রেডিট: ${credit}` : `${tag} • আপাতত আনলক করা হয়েছে`;
+        }
+
+        function closePlayerOverlay() {
+            const overlay = document.getElementById('playerOverlay');
+            const frame = document.getElementById('playerFrame');
+            if (overlay) overlay.classList.remove('open');
+            if (frame) frame.src = 'about:blank';
+        }
+
+        function goHomeClean() {
+            closePlayerOverlay();
+            closeGuideModal();
+            ['drawer', 'overlay', 'notiWindow', 'chatWindow'].forEach(id => {
+                const el = document.getElementById(id);
+                if (!el) return;
+                el.classList.remove('open', 'active');
+                if (id === 'notiWindow' || id === 'chatWindow') el.style.display = 'none';
+            });
+            window.scrollTo({ top: 0, behavior: 'instant' });
+        }
+
+        window.addEventListener('popstate', () => {
+            if (document.getElementById('playerOverlay').classList.contains('open')) {
+                closePlayerOverlay();
+            }
+        });
+
+        window.addEventListener('pageshow', (e) => {
+            goHomeClean();
+            const params = new URLSearchParams(window.location.search);
+            if (params.get('guide_done') === '1' || params.get('unlock_paid') === '1') {
+                try {
+                    const cur = parseInt(localStorage.getItem(PAID_CREDIT_KEY) || '0', 10) || 0;
+                    localStorage.setItem(PAID_CREDIT_KEY, String(cur + 1));
+                } catch (err) {}
+                history.replaceState(null, '', window.location.pathname);
+                updateStatusLabel();
+            }
+            if (e.persisted) loadVideos();
+        });
+
+        function openGuideModal() { document.getElementById('guideModal').classList.add('open'); }
+        function closeGuideModal() { document.getElementById('guideModal').classList.remove('open'); }
+        function scrollToGrid() {
+            const grid = document.getElementById('mainGrid');
+            if (grid) grid.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function openGuideLinkAndCredit() {
+            const sep = UNLOCK_GUIDE_URL.includes('?') ? '&' : '?';
+            const target = `${UNLOCK_GUIDE_URL}${sep}uid=${encodeURIComponent(userId)}&ret=${encodeURIComponent(window.location.pathname + '?guide_done=1')}`;
+            window.location.href = target;
+        }
+
+        function loadAdOne() {
+            try {
+                if (typeof show_ad_1 !== 'undefined') {
+                    show_ad_1.show();
+                }
+            } catch (e) {}
+        }
+
+        function loadAdTwo() {
+            try {
+                if (typeof show_ad_2 !== 'undefined') {
+                    show_ad_2.show();
+                }
+            } catch (e) {}
+        }
+
+        // Mock Data for Demo (Replace with your actual fetch logic)
+        const mockVideos = [
+            { id: '1', title: 'Bangla Natok 1', cat: 'বাচ্চাদের ভিডিও', thumb: 'https://via.placeholder.com/150x250?text=Natok+1' },
+            { id: '2', title: 'Kids Song 1', cat: 'বাচ্চাদের ভিডিও', thumb: 'https://via.placeholder.com/150x250?text=Kids+1' },
+            { id: '3', title: 'TikTok 1', cat: 'টিকটকারদের ভিডিও', thumb: 'https://via.placeholder.com/150x250?text=TikTok+1' },
+            { id: '4', title: 'Hijab 1', cat: 'হিজাবীদের ভিডিও', thumb: 'https://via.placeholder.com/150x250?text=Hijab+1' },
+            { id: '5', title: 'School Girl 1', cat: 'স্কুল মেয়েদের ভিডিও', thumb: 'https://via.placeholder.com/150x250?text=School+1' },
+            { id: '6', title: 'Action 1', cat: 'All', thumb: 'https://via.placeholder.com/150x250?text=Action+1' }
+        ];
+
+        function renderGrid(videos) {
+            const grid = document.getElementById('mainGrid');
+            grid.innerHTML = '';
+            videos.forEach(v => {
+                const card = document.createElement('div');
+                card.className = 'v-card';
+                card.innerHTML = `
+                    <div class="v-card-inner">
+                        <div class="thumb">
+                            <img src="${v.thumb}" alt="${v.title}">
+                            <div class="view-badge">▶️ Play</div>
+                        </div>
+                        <div style="padding: 8px;">
+                            <div class="v-title">${v.title}</div>
+                            <button class="btn-main btn-w" onclick="playVideo('${v.id}')">WATCH NOW</button>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function playVideo(id) {
+            const overlay = document.getElementById('playerOverlay');
+            const frame = document.getElementById('playerFrame');
+            
+            overlay.classList.add('open');
+            
+            // Simulate fetching video link via PHP/Bot
+            // In real scenario, you would fetch the actual URL here
+            frame.src = `https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1`; 
+        }
+
+        function toggleMenu() {
+            const drawer = document.getElementById('drawer');
+            const overlay = document.getElementById('overlay');
+            if (drawer.classList.contains('open')) {
+                drawer.classList.remove('open');
+                overlay.classList.remove('active');
+            } else {
+                drawer.classList.add('open');
+                overlay.classList.add('active');
             }
         }
 
-        // Mock Data for Testing (Replace this with real data from your Bot/DB)
-        const mockVideos = [
-            { id: 1, title: "Viral Bangla Hit", thumb: "https://via.placeholder.com/150x300?text=Video+1" },
-            { id: 2, title: "Cute Baby", thumb: "https://via.placeholder.com/150x300?text=Video+2" },
-            { id: 3, title: "Action Scene", thumb: "https://via.placeholder.com/150x300?text=Video+3" }
-        ];
-
-        // Render Grid
-        const grid = document.getElementById('grid');
-        mockVideos.forEach(video => {
-            const card = document.createElement('div');
-            card.className = 'card';
-            card.innerHTML = `
-                <img src="${video.thumb}" class="thumb">
-                <div class="play-btn" onclick="playVideo(${video.id})">
-                    <i class="fas fa-play"></i>
-                </div>
-                <div style="padding:5px; font-size:12px;">${video.title}</div>
-            `;
-            grid.appendChild(card);
-        });
-
-        // Play Logic
-        async function playVideo(id) {
-            const modal = document.getElementById('player-modal');
-            const player = document.getElementById('video-player');
-            
-            modal.style.display = 'flex';
-            
-            // Fetch Real Link from Bot/System
-            // Here you would call your actual logic to get the stream URL
-            // Since we don't have a real backend connected yet, we'll use a sample MP4
-            const streamUrl = `https://www.w3schools.com/html/mov_bbb.mp4?timestamp=${id}`; 
-            
-            player.src = streamUrl;
-            player.play();
+        function toggleNotification() {
+            const win = document.getElementById('notiWindow');
+            if (win.style.display === 'flex') {
+                win.style.display = 'none';
+            } else {
+                win.style.display = 'flex';
+                trackEvent('Notifications: Open');
+            }
         }
 
-        function closePlayer() {
-            const modal = document.getElementById('player-modal');
-            const player = document.getElementById('video-player');
-            player.pause();
-            player.src = "";
-            modal.style.display = 'none';
+        function toggleChat() {
+            const win = document.getElementById('chatWindow');
+            if (win.style.display === 'flex') {
+                win.style.display = 'none';
+            } else {
+                win.style.display = 'flex';
+            }
         }
+
+        function sendChatMessage() {
+            const input = document.getElementById('chatInputText');
+            const msg = input.value.trim();
+            if (!msg) return;
+
+            const body = document.getElementById('chatBody');
+            const userMsg = document.createElement('div');
+            userMsg.className = 'chat-msg user';
+            userMsg.innerText = msg;
+            body.appendChild(userMsg);
+            input.value = '';
+            body.scrollTop = body.scrollHeight;
+
+            setTimeout(() => {
+                const botMsg = document.createElement('div');
+                botMsg.className = 'chat-msg bot';
+                botMsg.innerText = "ধন্যবাদ! আমরা শীঘ্রই উত্তর দেব।";
+                body.appendChild(botMsg);
+                body.scrollTop = body.scrollHeight;
+            }, 1000);
+        }
+
+        function filterCat(cat, el) {
+            document.querySelectorAll('.cat-btn').forEach(btn => btn.classList.remove('active'));
+            if (el) el.classList.add('active');
+
+            if (cat === 'All') {
+                renderGrid(mockVideos);
+            } else {
+                const filtered = mockVideos.filter(v => v.cat === cat || v.cat === 'All');
+                renderGrid(filtered);
+            }
+        }
+
+        function searchVideos(query) {
+            if (!query) {
+                renderGrid(mockVideos);
+                return;
+            }
+            const filtered = mockVideos.filter(v => v.title.toLowerCase().includes(query.toLowerCase()));
+            renderGrid(filtered);
+        }
+
+        // Init
+        window.onload = () => {
+            setTimeout(() => {
+                document.getElementById('splash').style.display = 'none';
+                renderGrid(mockVideos);
+                updateStatusLabel();
+                trackEvent('App: Loaded');
+            }, 2000);
+        };
     </script>
 </body>
 </html>
